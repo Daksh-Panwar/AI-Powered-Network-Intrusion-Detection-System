@@ -1,0 +1,44 @@
+AI-POWERED NETWORK INTRUSION DETECTION SYSTEM - SETUP
+=====================================================
+
+Is zip me kya hai:
+  app.py                  -> Streamlit dashboard
+  nids_xgb.pkl            -> XGBoost model (known attacks)
+  scaler.pkl              -> StandardScaler
+  label_encoder.pkl       -> class names
+  ae.pt, ae_threshold.pkl -> Autoencoder + threshold (unknown attacks)
+  demo_flows.csv          -> dashboard me upload karne ki demo file
+  NIDS_Capstone.ipynb/.html -> notebook (outputs ke saath)
+  requirements.txt        -> libraries
+
+STEP 1: Python 3.12 install karo (python.org). Dusra version ho to pickle
+        files error de sakti hain.
+
+STEP 2: Zip extract karo, aur terminal / command prompt us folder me kholo:
+        cd nids_demo
+        (saari files ek hi folder me rehni chahiye, app.py ke saath)
+
+STEP 3: Virtual environment banao aur activate karo:
+        python -m venv nids-env
+        Windows:    nids-env\Scripts\activate
+        Mac/Linux:  source nids-env/bin/activate
+
+STEP 4: Libraries install karo:
+        pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+        (Mac pe error aaye to requirements.txt me "torch==2.15.0+cpu"
+         wali line ko sirf "torch" kar do, phir dobara chalao.)
+
+STEP 5: Dashboard chalao:
+        streamlit run app.py
+        Browser me http://localhost:8501 khulega.
+
+STEP 6: Dashboard me "demo_flows.csv" upload karo. Pie chart, attack types
+        aur alerts table dikhega.
+
+Notebook dekhne ke liye: NIDS_Capstone.html ko browser me kholo
+(install ki zarurat nahi, saare outputs saved hain).
+
+Problem aaye to:
+  - "No module named ..."  -> STEP 3 ka environment activate hai ya nahi dekho
+  - "File not found ae.pt" -> terminal usi folder me hona chahiye jisme app.py hai
+  - Port busy              -> streamlit run app.py --server.port 8502
